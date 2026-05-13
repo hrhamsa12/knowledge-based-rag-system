@@ -1,8 +1,18 @@
+import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Network } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
-const nodes = [
+type NodeT = { id: string; label: string; type: string; x: number; y: number };
+
+const nodes: NodeT[] = [
   { id: "doc1", label: "Employee Handbook", type: "Document", x: 400, y: 80 },
   { id: "doc2", label: "Q3 Sales Report", type: "Document", x: 120, y: 240 },
   { id: "doc3", label: "API Spec v2", type: "Document", x: 680, y: 240 },
@@ -34,7 +44,18 @@ const typeColors: Record<string, string> = {
 };
 
 export default function KnowledgeGraph() {
-  const nodeMap = Object.fromEntries(nodes.map((n) => [n.id, n]));
+  const nodeMap = Object.fromEntries(nodes.map((n) => [n.id, n])) as Record<string, NodeT>;
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+
+  const selected = selectedId ? nodeMap[selectedId] : null;
+  const related = selected
+    ? edges
+        .filter(([a, b]) => a === selected.id || b === selected.id)
+        .map(([a, b, label]) => {
+          const otherId = a === selected.id ? b : a;
+          return { node: nodeMap[otherId], label, direction: a === selected.id ? "→" : "←" };
+        })
+    : [];
 
   return (
     <div>
@@ -57,6 +78,7 @@ export default function KnowledgeGraph() {
       <Card>
         <CardHeader>
           <CardTitle className="text-base">Entity Relationship Map (Mock)</CardTitle>
+          <p className="text-xs text-muted-foreground">Click a node to view its related documents and entities.</p>
         </CardHeader>
         <CardContent>
           <div className="w-full overflow-auto rounded-md border bg-muted/20">
@@ -66,6 +88,8 @@ export default function KnowledgeGraph() {
                 const nb = nodeMap[b];
                 const mx = (na.x + nb.x) / 2;
                 const my = (na.y + nb.y) / 2;
+                const highlighted =
+                  selectedId && (a === selectedId || b === selectedId);
                 return (
                   <g key={i}>
                     <line
@@ -73,8 +97,8 @@ export default function KnowledgeGraph() {
                       y1={na.y}
                       x2={nb.x}
                       y2={nb.y}
-                      stroke="hsl(var(--border))"
-                      strokeWidth={1.5}
+                      stroke={highlighted ? "hsl(var(--primary))" : "hsl(var(--border))"}
+                      strokeWidth={highlighted ? 2.5 : 1.5}
                     />
                     <text x={mx} y={my} fontSize={10} fill="hsl(var(--muted-foreground))" textAnchor="middle">
                       {label}
@@ -82,25 +106,32 @@ export default function KnowledgeGraph() {
                   </g>
                 );
               })}
-              {nodes.map((n) => (
-                <g key={n.id}>
-                  <circle
-                    cx={n.x}
-                    cy={n.y}
-                    r={n.type === "Document" ? 28 : 22}
-                    fill={typeColors[n.type]}
-                    fillOpacity={0.18}
-                    stroke={typeColors[n.type]}
-                    strokeWidth={2}
-                  />
-                  <text x={n.x} y={n.y + 4} fontSize={11} fontWeight={600} textAnchor="middle" fill="hsl(var(--foreground))">
-                    {n.label}
-                  </text>
-                  <text x={n.x} y={n.y + 44} fontSize={9} textAnchor="middle" fill="hsl(var(--muted-foreground))">
-                    {n.type}
-                  </text>
-                </g>
-              ))}
+              {nodes.map((n) => {
+                const isSelected = n.id === selectedId;
+                return (
+                  <g
+                    key={n.id}
+                    onClick={() => setSelectedId(n.id)}
+                    style={{ cursor: "pointer" }}
+                  >
+                    <circle
+                      cx={n.x}
+                      cy={n.y}
+                      r={n.type === "Document" ? 28 : 22}
+                      fill={typeColors[n.type]}
+                      fillOpacity={isSelected ? 0.35 : 0.18}
+                      stroke={typeColors[n.type]}
+                      strokeWidth={isSelected ? 3.5 : 2}
+                    />
+                    <text x={n.x} y={n.y + 4} fontSize={11} fontWeight={600} textAnchor="middle" fill="hsl(var(--foreground))" pointerEvents="none">
+                      {n.label}
+                    </text>
+                    <text x={n.x} y={n.y + 44} fontSize={9} textAnchor="middle" fill="hsl(var(--muted-foreground))" pointerEvents="none">
+                      {n.type}
+                    </text>
+                  </g>
+                );
+              })}
             </svg>
           </div>
           <div className="mt-4 flex flex-wrap gap-3 text-xs text-muted-foreground">
@@ -113,6 +144,66 @@ export default function KnowledgeGraph() {
           </div>
         </CardContent>
       </Card>
+
+      <Dialog open={!!selected} onOpenChange={(o) => !o && setSelectedId(null)}>
+        <DialogContent>
+          {selected && (
+            <>
+              <DialogHeader>
+                <DialogTitle className="flex items-center gap-2">
+                  <span
+                    className="inline-block h-3 w-3 rounded-full"
+                    style={{ background: typeColors[selected.type] }}
+                  />
+                  {selected.label}
+                </DialogTitle>
+                <DialogDescription>
+                  <Badge variant="secondary" className="mr-2">{selected.type}</Badge>
+                  {related.length} related {related.length === 1 ? "connection" : "connections"} in the knowledge graph.
+                </DialogDescription>
+              </DialogHeader>
+
+              <div className="space-y-4 mt-2">
+                {(["Document", "Organization", "Person", "Technology", "Concept", "Metric"] as const).map((group) => {
+                  const items = related.filter((r) => r.node.type === group);
+                  if (items.length === 0) return null;
+                  return (
+                    <div key={group}>
+                      <h4 className="text-xs font-semibold uppercase text-muted-foreground mb-2">
+                        Related {group}s
+                      </h4>
+                      <ul className="space-y-1.5">
+                        {items.map((r, i) => (
+                          <li
+                            key={i}
+                            className="flex items-center justify-between rounded-md border bg-muted/30 px-3 py-2 text-sm cursor-pointer hover:bg-muted/60 transition"
+                            onClick={() => setSelectedId(r.node.id)}
+                          >
+                            <span className="flex items-center gap-2">
+                              <span
+                                className="inline-block h-2.5 w-2.5 rounded-full"
+                                style={{ background: typeColors[r.node.type] }}
+                              />
+                              <span className="font-medium">{r.node.label}</span>
+                              <Badge variant="outline" className="text-[10px]">{r.node.type}</Badge>
+                            </span>
+                            <span className="text-xs text-muted-foreground italic">
+                              {r.direction} {r.label}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  );
+                })}
+                {related.length === 0 && (
+                  <p className="text-sm text-muted-foreground">No relationships found for this node.</p>
+                )}
+              </div>
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
