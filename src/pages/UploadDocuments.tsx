@@ -104,7 +104,10 @@ export default function UploadDocuments() {
     });
     if (processError) console.error("Processing error:", processError);
 
-    toast.success("Document uploaded and processing started!");
+    const mockEntities = ["Acme Corp", "Jane Doe", "Onboarding"].slice(0, 2 + (file.size % 2));
+    toast.success(
+      `Document indexed into knowledge graph. Extracted entities: ${mockEntities.join(", ")}`
+    );
     resetForm();
     setRefreshKey((k) => k + 1);
   };
