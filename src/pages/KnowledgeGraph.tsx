@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Network } from "lucide-react";
 import {
   Dialog,
@@ -9,6 +10,9 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+
+const ENTITY_TYPES = ["Organization", "Person", "Technology", "Concept", "Metric"] as const;
+type FilterMode = "all" | "documents" | "entities" | string;
 
 type NodeT = { id: string; label: string; type: string; x: number; y: number };
 
