@@ -11,7 +11,6 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
-const ENTITY_TYPES = ["Organization", "Person", "Technology", "Concept", "Metric"] as const;
 type FilterMode = "all" | "documents" | "entities" | string;
 
 type NodeT = { id: string; label: string; type: string; x: number; y: number };
