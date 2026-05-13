@@ -1,4 +1,4 @@
-import { LayoutDashboard, Upload, MessageSquare, Shield, LogOut } from "lucide-react";
+import { LayoutDashboard, Upload, MessageSquare, Shield, LogOut, Network } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useAuth } from "@/hooks/useAuth";
 import {
@@ -19,6 +19,7 @@ const navItems = [
   { title: "Dashboard", url: "/", icon: LayoutDashboard },
   { title: "Upload Documents", url: "/upload", icon: Upload },
   { title: "Chat Assistant", url: "/chat", icon: MessageSquare },
+  { title: "Knowledge Graph", url: "/knowledge-graph", icon: Network },
 ];
 
 export function AppSidebar() {
@@ -32,7 +33,7 @@ export function AppSidebar() {
             <Brain className="h-4 w-4 text-sidebar-primary-foreground" />
           </div>
           <div>
-            <p className="text-sm font-semibold text-sidebar-foreground">Knowledge Hub</p>
+            <p className="text-sm font-semibold text-sidebar-foreground">Knowledge Graph RAG System</p>
             <p className="text-xs text-sidebar-foreground/60 capitalize">{role ?? "user"}</p>
           </div>
         </div>
