@@ -167,8 +167,16 @@ export default function KnowledgeGraph() {
         </CardContent>
       </Card>
 
-      <Dialog open={!!selected} onOpenChange={(o) => !o && setSelectedId(null)}>
-        <DialogContent>
+      <Dialog
+        open={!!selected}
+        onOpenChange={(o) => {
+          if (!o) {
+            setSelectedId(null);
+            setFilter("all");
+          }
+        }}
+      >
+        <DialogContent className="max-w-lg">
           {selected && (
             <>
               <DialogHeader>
@@ -181,9 +189,53 @@ export default function KnowledgeGraph() {
                 </DialogTitle>
                 <DialogDescription>
                   <Badge variant="secondary" className="mr-2">{selected.type}</Badge>
-                  {related.length} related {related.length === 1 ? "connection" : "connections"} in the knowledge graph.
+                  {related.length} of {allRelated.length} {allRelated.length === 1 ? "connection" : "connections"} shown.
                 </DialogDescription>
               </DialogHeader>
+
+              <div className="flex flex-wrap gap-1.5 border-b pb-3">
+                {([
+                  { key: "all", label: `All (${allRelated.length})` },
+                  {
+                    key: "documents",
+                    label: `Documents (${allRelated.filter((r) => r.node.type === "Document").length})`,
+                  },
+                  {
+                    key: "entities",
+                    label: `Entities (${allRelated.filter((r) => r.node.type !== "Document").length})`,
+                  },
+                ] as { key: FilterMode; label: string }[]).map((opt) => (
+                  <Button
+                    key={opt.key}
+                    size="sm"
+                    variant={filter === opt.key ? "default" : "outline"}
+                    className="h-7 text-xs"
+                    onClick={() => setFilter(opt.key)}
+                  >
+                    {opt.label}
+                  </Button>
+                ))}
+                {availableTypes
+                  .filter((t) => t !== "Document")
+                  .map((t) => {
+                    const count = allRelated.filter((r) => r.node.type === t).length;
+                    return (
+                      <Button
+                        key={t}
+                        size="sm"
+                        variant={filter === t ? "default" : "outline"}
+                        className="h-7 text-xs"
+                        onClick={() => setFilter(t)}
+                      >
+                        <span
+                          className="inline-block h-2 w-2 rounded-full mr-1.5"
+                          style={{ background: typeColors[t] }}
+                        />
+                        {t} ({count})
+                      </Button>
+                    );
+                  })}
+              </div>
 
               <div className="space-y-4 mt-2">
                 {(["Document", "Organization", "Person", "Technology", "Concept", "Metric"] as const).map((group) => {
