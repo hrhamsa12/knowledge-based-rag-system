@@ -214,7 +214,7 @@ export default function ChatAssistant() {
             <Input
               value={input}
               onChange={e => setInput(e.target.value)}
-              placeholder="Ask a question about your documents..."
+              placeholder="Query the knowledge graph (semantic + entity retrieval)..."
               disabled={loading}
             />
             <Button type="submit" disabled={!input.trim() || loading} size="icon">
