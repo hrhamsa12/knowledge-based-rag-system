@@ -51,15 +51,33 @@ export default function KnowledgeGraph() {
   const nodeMap = Object.fromEntries(nodes.map((n) => [n.id, n])) as Record<string, NodeT>;
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
+  const [filter, setFilter] = useState<FilterMode>("all");
+
   const selected = selectedId ? nodeMap[selectedId] : null;
-  const related = selected
-    ? edges
-        .filter(([a, b]) => a === selected.id || b === selected.id)
-        .map(([a, b, label]) => {
-          const otherId = a === selected.id ? b : a;
-          return { node: nodeMap[otherId], label, direction: a === selected.id ? "→" : "←" };
-        })
-    : [];
+  const allRelated = useMemo(
+    () =>
+      selected
+        ? edges
+            .filter(([a, b]) => a === selected.id || b === selected.id)
+            .map(([a, b, label]) => {
+              const otherId = a === selected.id ? b : a;
+              return { node: nodeMap[otherId], label, direction: a === selected.id ? "→" : "←" };
+            })
+        : [],
+    [selected, nodeMap]
+  );
+
+  const availableTypes = useMemo(
+    () => Array.from(new Set(allRelated.map((r) => r.node.type))),
+    [allRelated]
+  );
+
+  const related = allRelated.filter((r) => {
+    if (filter === "all") return true;
+    if (filter === "documents") return r.node.type === "Document";
+    if (filter === "entities") return r.node.type !== "Document";
+    return r.node.type === filter;
+  });
 
   return (
     <div>
