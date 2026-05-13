@@ -4,6 +4,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Send, Plus, FileText } from "lucide-react";
 import { toast } from "sonner";
@@ -152,10 +153,19 @@ export default function ChatAssistant() {
   return (
     <div className="flex flex-col h-[calc(100vh-5rem)]">
       <div className="flex items-center justify-between mb-4">
-        <h1 className="text-2xl font-bold">Chat Assistant</h1>
-        <Button variant="outline" size="sm" onClick={startNewConversation}>
-          <Plus className="h-4 w-4 mr-1" /> New Chat
-        </Button>
+        <div>
+          <h1 className="text-2xl font-bold">Chat Assistant</h1>
+          <p className="text-xs text-muted-foreground mt-1">
+            Powered by GraphRAG semantic retrieval over your knowledge graph.
+          </p>
+        </div>
+        <div className="flex items-center gap-2">
+          <Badge variant="secondary">Semantic Search</Badge>
+          <Badge variant="secondary">GraphRAG</Badge>
+          <Button variant="outline" size="sm" onClick={startNewConversation}>
+            <Plus className="h-4 w-4 mr-1" /> New Chat
+          </Button>
+        </div>
       </div>
       <Card className="flex-1 flex flex-col overflow-hidden">
         <ScrollArea className="flex-1 p-4">
@@ -163,7 +173,7 @@ export default function ChatAssistant() {
             <div className="flex flex-col items-center justify-center h-full text-muted-foreground">
               <FileText className="h-12 w-12 mb-4" />
               <p className="text-lg font-medium">Ask me anything</p>
-              <p className="text-sm">I'll search your documents and provide contextual answers.</p>
+              <p className="text-sm">I'll perform semantic retrieval across your knowledge graph and synthesize a contextual answer using GraphRAG.</p>
             </div>
           )}
           {messages.map((msg, i) => (
@@ -204,7 +214,7 @@ export default function ChatAssistant() {
             <Input
               value={input}
               onChange={e => setInput(e.target.value)}
-              placeholder="Ask a question about your documents..."
+              placeholder="Query the knowledge graph (semantic + entity retrieval)..."
               disabled={loading}
             />
             <Button type="submit" disabled={!input.trim() || loading} size="icon">

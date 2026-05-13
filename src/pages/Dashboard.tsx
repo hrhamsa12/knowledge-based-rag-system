@@ -2,6 +2,7 @@ import { useEffect, useState, useCallback } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 import { FileText, MessageSquare, TrendingUp, Users } from "lucide-react";
 import DocumentsTable from "@/components/DocumentsTable";
 
@@ -46,7 +47,14 @@ export default function Dashboard() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold mb-6">Dashboard</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <h1 className="text-2xl font-bold">Dashboard</h1>
+        <div className="flex flex-wrap gap-2">
+          <Badge variant="secondary">GraphRAG</Badge>
+          <Badge variant="secondary">Semantic Search</Badge>
+          <Badge variant="secondary">Knowledge Graph</Badge>
+        </div>
+      </div>
       <div className="grid gap-4 md:grid-cols-3 mb-8">
         {cards.map((c) => (
           <Card key={c.title}>

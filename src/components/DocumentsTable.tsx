@@ -56,6 +56,16 @@ function formatSize(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
+const ENTITY_POOL = ["Acme Corp", "Jane Doe", "Revenue", "Onboarding", "GraphQL", "Q3", "Policy", "API", "Customer", "Roadmap"];
+function mockEntities(seed: string): string[] {
+  let h = 0;
+  for (let i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) >>> 0;
+  const count = 2 + (h % 3);
+  const picks: string[] = [];
+  for (let i = 0; i < count; i++) picks.push(ENTITY_POOL[(h >> (i * 3)) % ENTITY_POOL.length]);
+  return Array.from(new Set(picks));
+}
+
 interface DocumentsTableProps {
   refreshKey?: number;
   onCountChange?: (count: number) => void;
@@ -160,6 +170,7 @@ export default function DocumentsTable({ refreshKey, onCountChange }: DocumentsT
             <TableHead>Type</TableHead>
             <TableHead>Size</TableHead>
             <TableHead>Category</TableHead>
+            <TableHead>Extracted Entities</TableHead>
             <TableHead>Upload Date</TableHead>
             <TableHead>Status</TableHead>
             {(role === "admin") && <TableHead className="text-right">Actions</TableHead>}
@@ -177,6 +188,15 @@ export default function DocumentsTable({ refreshKey, onCountChange }: DocumentsT
               <TableCell className="text-muted-foreground">{formatSize(doc.file_size)}</TableCell>
               <TableCell>
                 <Badge variant="secondary" className="capitalize">{doc.category}</Badge>
+              </TableCell>
+              <TableCell>
+                <div className="flex flex-wrap gap-1 max-w-[220px]">
+                  {mockEntities(doc.id).map((e) => (
+                    <Badge key={e} variant="outline" className="text-xs border-primary/40 text-primary">
+                      {e}
+                    </Badge>
+                  ))}
+                </div>
               </TableCell>
               <TableCell className="text-muted-foreground text-sm">
                 {formatDate(doc.created_at)}

@@ -9,6 +9,7 @@ import Auth from "./pages/Auth";
 import Dashboard from "./pages/Dashboard";
 import UploadDocuments from "./pages/UploadDocuments";
 import ChatAssistant from "./pages/ChatAssistant";
+import KnowledgeGraph from "./pages/KnowledgeGraph";
 import AdminPanel from "./pages/AdminPanel";
 import NotFound from "./pages/NotFound";
 
@@ -33,6 +34,7 @@ const App = () => (
             <Route path="/" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
             <Route path="/upload" element={<ProtectedRoute><UploadDocuments /></ProtectedRoute>} />
             <Route path="/chat" element={<ProtectedRoute><ChatAssistant /></ProtectedRoute>} />
+            <Route path="/knowledge-graph" element={<ProtectedRoute><KnowledgeGraph /></ProtectedRoute>} />
             <Route path="/admin" element={<ProtectedRoute><AdminPanel /></ProtectedRoute>} />
             <Route path="*" element={<NotFound />} />
           </Routes>
