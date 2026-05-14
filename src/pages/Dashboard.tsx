@@ -39,7 +39,7 @@ export default function Dashboard() {
   ];
 
   if (role === "admin" || role === "hr") {
-    cards.push({ title: "CRM Records", value: stats.crm, icon: TrendingUp, color: "text-primary" });
+    cards.push({ title: "Relationships", value: stats.crm, icon: TrendingUp, color: "text-primary" });
   }
   if (role === "admin") {
     cards.push({ title: "Users", value: stats.users, icon: Users, color: "text-primary" });
