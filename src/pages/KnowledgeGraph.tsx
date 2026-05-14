@@ -100,6 +100,15 @@ export default function KnowledgeGraph() {
         <CardContent>
           <div className="w-full overflow-auto rounded-md border bg-muted/20">
             <svg viewBox="0 0 800 540" className="w-full h-[540px]">
+              <defs>
+                <filter id="kg-glow" x="-50%" y="-50%" width="200%" height="200%">
+                  <feGaussianBlur stdDeviation="3" result="b" />
+                  <feMerge>
+                    <feMergeNode in="b" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
               {edges.map(([a, b, label], i) => {
                 const na = nodeMap[a];
                 const nb = nodeMap[b];
@@ -114,8 +123,10 @@ export default function KnowledgeGraph() {
                       y1={na.y}
                       x2={nb.x}
                       y2={nb.y}
-                      stroke={highlighted ? "hsl(var(--primary))" : "hsl(var(--border))"}
-                      strokeWidth={highlighted ? 2.5 : 1.5}
+                      stroke="hsl(var(--primary))"
+                      strokeOpacity={highlighted ? 0.9 : 0.55}
+                      strokeWidth={highlighted ? 3 : 2}
+                      filter="url(#kg-glow)"
                     />
                     <text x={mx} y={my} fontSize={10} fill="hsl(var(--muted-foreground))" textAnchor="middle">
                       {label}
