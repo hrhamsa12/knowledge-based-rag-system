@@ -51,8 +51,16 @@ export default function Dashboard() {
         <h1 className="text-2xl font-bold">Dashboard</h1>
         <div className="flex flex-wrap gap-2">
           <Badge variant="secondary">GraphRAG</Badge>
-          <Badge variant="secondary">Semantic Search</Badge>
-          <Badge variant="secondary">Knowledge Graph</Badge>
+          <Badge variant="secondary">Semantic Retrieval System</Badge>
+          <Badge variant="secondary">Relationship Mapping</Badge>
+        </div>
+      </div>
+      <div className="mb-6">
+        <p className="text-xs uppercase tracking-wide text-muted-foreground mb-2">Tech Stack</p>
+        <div className="flex flex-wrap gap-2">
+          {["FastAPI", "LangChain", "OpenAI API", "React", "Tailwind CSS"].map((t) => (
+            <Badge key={t} variant="outline">{t}</Badge>
+          ))}
         </div>
       </div>
       <div className="grid gap-4 md:grid-cols-3 mb-8">

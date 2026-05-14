@@ -17,24 +17,29 @@ type NodeT = { id: string; label: string; type: string; x: number; y: number };
 
 const nodes: NodeT[] = [
   { id: "doc1", label: "Employee Handbook", type: "Document", x: 400, y: 80 },
-  { id: "doc2", label: "Q3 Sales Report", type: "Document", x: 120, y: 240 },
-  { id: "doc3", label: "API Spec v2", type: "Document", x: 680, y: 240 },
-  { id: "e1", label: "Acme Corp", type: "Organization", x: 240, y: 400 },
-  { id: "e2", label: "Jane Doe", type: "Person", x: 420, y: 460 },
-  { id: "e3", label: "GraphQL", type: "Technology", x: 600, y: 400 },
-  { id: "e4", label: "Onboarding", type: "Concept", x: 540, y: 160 },
-  { id: "e5", label: "Revenue", type: "Metric", x: 60, y: 380 },
+  { id: "doc2", label: "CRM Policy Guide", type: "Document", x: 120, y: 240 },
+  { id: "doc3", label: "Backend API Spec", type: "Document", x: 680, y: 240 },
+  { id: "e1", label: "HR", type: "Concept", x: 240, y: 400 },
+  { id: "e2", label: "Employee", type: "Person", x: 420, y: 460 },
+  { id: "e3", label: "API", type: "Technology", x: 600, y: 400 },
+  { id: "e4", label: "Authentication", type: "Concept", x: 540, y: 160 },
+  { id: "e5", label: "CRM", type: "Concept", x: 60, y: 380 },
+  { id: "e6", label: "Backend", type: "Technology", x: 720, y: 100 },
+  { id: "e7", label: "Policy", type: "Concept", x: 260, y: 120 },
 ];
 
 const edges: [string, string, string][] = [
-  ["doc1", "e4", "describes"],
+  ["doc1", "e1", "describes"],
   ["doc1", "e2", "mentions"],
-  ["doc2", "e1", "about"],
-  ["doc2", "e5", "reports"],
-  ["doc3", "e3", "uses"],
-  ["doc3", "e2", "authored_by"],
-  ["e1", "e2", "employs"],
-  ["e4", "e2", "assigned_to"],
+  ["doc1", "e7", "defines"],
+  ["doc2", "e5", "about"],
+  ["doc2", "e7", "enforces"],
+  ["doc3", "e3", "documents"],
+  ["doc3", "e6", "describes"],
+  ["doc3", "e4", "covers"],
+  ["e1", "e2", "manages"],
+  ["e4", "e3", "secures"],
+  ["e6", "e3", "exposes"],
 ];
 
 const typeColors: Record<string, string> = {
@@ -89,10 +94,10 @@ export default function KnowledgeGraph() {
             Visualizing semantic relationships extracted from your documents via GraphRAG.
           </p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex gap-2 flex-wrap">
           <Badge variant="secondary">GraphRAG</Badge>
-          <Badge variant="secondary">Semantic Search</Badge>
-          <Badge variant="secondary">Knowledge Graph</Badge>
+          <Badge variant="secondary">Relationship Mapping</Badge>
+          <Badge variant="secondary">Semantic Retrieval System</Badge>
         </div>
       </div>
 

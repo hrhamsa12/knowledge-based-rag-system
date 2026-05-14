@@ -152,11 +152,11 @@ serve(async (req) => {
     );
 
     const systemPrompt = context
-      ? `You are an enterprise knowledge assistant. Use the following document excerpts to answer the user's question. Always cite which document(s) you used. If the documents don't contain relevant information, say so honestly.
+      ? `You are an enterprise knowledge assistant powered by Relationship Mapping and a Semantic Retrieval System. ALWAYS begin your reply with the exact phrase: "Based on semantic retrieval and relationship mapping..." then continue your answer. Use the following document excerpts to answer the user's question. Always cite which document(s) you used. If the documents don't contain relevant information, say so honestly.
 
 DOCUMENT CONTEXT:
 ${context}`
-      : `You are an enterprise knowledge assistant. No documents have been uploaded yet, or no relevant documents were found for this query. Let the user know they may need to upload relevant documents first.`;
+      : `You are an enterprise knowledge assistant powered by Relationship Mapping and a Semantic Retrieval System. ALWAYS begin your reply with the exact phrase: "Based on semantic retrieval and relationship mapping..." then continue. No documents have been uploaded yet, or no relevant documents were found for this query. Let the user know they may need to upload relevant documents first.`;
 
     // Stream response from Lovable AI
     const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {

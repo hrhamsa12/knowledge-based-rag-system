@@ -156,12 +156,12 @@ export default function ChatAssistant() {
         <div>
           <h1 className="text-2xl font-bold">Chat Assistant</h1>
           <p className="text-xs text-muted-foreground mt-1">
-            Powered by GraphRAG semantic retrieval over your knowledge graph.
+            Powered by Relationship Mapping & Semantic Retrieval System over your knowledge graph.
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <Badge variant="secondary">Semantic Search</Badge>
-          <Badge variant="secondary">GraphRAG</Badge>
+          <Badge variant="secondary">Semantic Retrieval System</Badge>
+          <Badge variant="secondary">Relationship Mapping</Badge>
           <Button variant="outline" size="sm" onClick={startNewConversation}>
             <Plus className="h-4 w-4 mr-1" /> New Chat
           </Button>
