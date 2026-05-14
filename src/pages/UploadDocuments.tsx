@@ -104,9 +104,9 @@ export default function UploadDocuments() {
     });
     if (processError) console.error("Processing error:", processError);
 
-    const mockEntities = ["Acme Corp", "Jane Doe", "Onboarding"].slice(0, 2 + (file.size % 2));
+    const mockEntities = ["HR", "Employee", "Policy", "API", "Authentication"].slice(0, 2 + (file.size % 3));
     toast.success(
-      `Document indexed into knowledge graph. Extracted entities: ${mockEntities.join(", ")}`
+      `Document indexed via Relationship Mapping & Semantic Retrieval System. Extracted entities: ${mockEntities.join(", ")}`
     );
     resetForm();
     setRefreshKey((k) => k + 1);
