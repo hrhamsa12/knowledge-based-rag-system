@@ -57,7 +57,11 @@ function formatSize(bytes: number): string {
 }
 
 const ENTITY_POOL = ["HR", "Employee", "Backend", "API", "CRM", "Policy", "Authentication"];
-function mockEntities(seed: string): string[] {
+function mockEntities(seed: string, title?: string): string[] {
+  const t = (title || "").toLowerCase();
+  if (t.includes("hr policy")) return ["HR", "Policy"];
+  if (t.includes("employee")) return ["Employee", "CRM"];
+  if (t.includes("project")) return ["Backend", "API"];
   let h = 0;
   for (let i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) >>> 0;
   const count = 2 + (h % 3);
@@ -191,7 +195,7 @@ export default function DocumentsTable({ refreshKey, onCountChange }: DocumentsT
               </TableCell>
               <TableCell>
                 <div className="flex flex-wrap gap-1 max-w-[220px]">
-                  {mockEntities(doc.id).map((e) => (
+                  {mockEntities(doc.id, doc.title).map((e) => (
                     <Badge key={e} variant="outline" className="text-xs border-primary/40 text-primary">
                       {e}
                     </Badge>

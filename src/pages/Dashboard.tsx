@@ -39,7 +39,7 @@ export default function Dashboard() {
   ];
 
   if (role === "admin" || role === "hr") {
-    cards.push({ title: "CRM Records", value: stats.crm, icon: TrendingUp, color: "text-primary" });
+    cards.push({ title: "Relationships", value: stats.crm, icon: TrendingUp, color: "text-primary" });
   }
   if (role === "admin") {
     cards.push({ title: "Users", value: stats.users, icon: Users, color: "text-primary" });
@@ -51,8 +51,12 @@ export default function Dashboard() {
         <h1 className="text-2xl font-bold">Dashboard</h1>
         <div className="flex flex-wrap gap-2">
           <Badge variant="secondary">GraphRAG</Badge>
+          <Badge variant="secondary">Hybrid Retrieval</Badge>
           <Badge variant="secondary">Semantic Retrieval System</Badge>
           <Badge variant="secondary">Relationship Mapping</Badge>
+          <Badge variant="outline" className="text-xs">Entity Extraction</Badge>
+          <Badge variant="outline" className="text-xs">Semantic Retrieval</Badge>
+          <Badge variant="outline" className="text-xs">AI Insights</Badge>
         </div>
       </div>
       <div className="mb-6">

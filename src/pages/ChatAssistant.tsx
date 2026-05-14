@@ -162,6 +162,7 @@ export default function ChatAssistant() {
         <div className="flex items-center gap-2">
           <Badge variant="secondary">Semantic Retrieval System</Badge>
           <Badge variant="secondary">Relationship Mapping</Badge>
+          <Badge variant="secondary">Hybrid Retrieval</Badge>
           <Button variant="outline" size="sm" onClick={startNewConversation}>
             <Plus className="h-4 w-4 mr-1" /> New Chat
           </Button>

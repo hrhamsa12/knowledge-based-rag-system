@@ -16,30 +16,21 @@ type FilterMode = "all" | "documents" | "entities" | string;
 type NodeT = { id: string; label: string; type: string; x: number; y: number };
 
 const nodes: NodeT[] = [
-  { id: "doc1", label: "Employee Handbook", type: "Document", x: 400, y: 80 },
-  { id: "doc2", label: "CRM Policy Guide", type: "Document", x: 120, y: 240 },
-  { id: "doc3", label: "Backend API Spec", type: "Document", x: 680, y: 240 },
-  { id: "e1", label: "HR", type: "Concept", x: 240, y: 400 },
-  { id: "e2", label: "Employee", type: "Person", x: 420, y: 460 },
-  { id: "e3", label: "API", type: "Technology", x: 600, y: 400 },
-  { id: "e4", label: "Authentication", type: "Concept", x: 540, y: 160 },
-  { id: "e5", label: "CRM", type: "Concept", x: 60, y: 380 },
-  { id: "e6", label: "Backend", type: "Technology", x: 720, y: 100 },
-  { id: "e7", label: "Policy", type: "Concept", x: 260, y: 120 },
+  { id: "doc1", label: "HR Policy Guide", type: "Document", x: 400, y: 90 },
+  { id: "e1", label: "HR", type: "Concept", x: 160, y: 250 },
+  { id: "e2", label: "Employee", type: "Person", x: 640, y: 250 },
+  { id: "e3", label: "Policy", type: "Concept", x: 260, y: 440 },
+  { id: "e4", label: "Authentication", type: "Concept", x: 540, y: 440 },
 ];
 
 const edges: [string, string, string][] = [
-  ["doc1", "e1", "describes"],
+  ["doc1", "e1", "defines"],
   ["doc1", "e2", "mentions"],
-  ["doc1", "e7", "defines"],
-  ["doc2", "e5", "about"],
-  ["doc2", "e7", "enforces"],
-  ["doc3", "e3", "documents"],
-  ["doc3", "e6", "describes"],
-  ["doc3", "e4", "covers"],
+  ["doc1", "e3", "describes"],
   ["e1", "e2", "manages"],
-  ["e4", "e3", "secures"],
-  ["e6", "e3", "exposes"],
+  ["e1", "e3", "enforces"],
+  ["e2", "e4", "uses"],
+  ["e3", "e4", "requires"],
 ];
 
 const typeColors: Record<string, string> = {
@@ -96,6 +87,7 @@ export default function KnowledgeGraph() {
         </div>
         <div className="flex gap-2 flex-wrap">
           <Badge variant="secondary">GraphRAG</Badge>
+          <Badge variant="secondary">Hybrid Retrieval</Badge>
           <Badge variant="secondary">Relationship Mapping</Badge>
           <Badge variant="secondary">Semantic Retrieval System</Badge>
         </div>
@@ -109,6 +101,15 @@ export default function KnowledgeGraph() {
         <CardContent>
           <div className="w-full overflow-auto rounded-md border bg-muted/20">
             <svg viewBox="0 0 800 540" className="w-full h-[540px]">
+              <defs>
+                <filter id="kg-glow" x="-50%" y="-50%" width="200%" height="200%">
+                  <feGaussianBlur stdDeviation="3" result="b" />
+                  <feMerge>
+                    <feMergeNode in="b" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
               {edges.map(([a, b, label], i) => {
                 const na = nodeMap[a];
                 const nb = nodeMap[b];
@@ -123,8 +124,10 @@ export default function KnowledgeGraph() {
                       y1={na.y}
                       x2={nb.x}
                       y2={nb.y}
-                      stroke={highlighted ? "hsl(var(--primary))" : "hsl(var(--border))"}
-                      strokeWidth={highlighted ? 2.5 : 1.5}
+                      stroke="hsl(var(--primary))"
+                      strokeOpacity={highlighted ? 0.9 : 0.55}
+                      strokeWidth={highlighted ? 3 : 2}
+                      filter="url(#kg-glow)"
                     />
                     <text x={mx} y={my} fontSize={10} fill="hsl(var(--muted-foreground))" textAnchor="middle">
                       {label}
