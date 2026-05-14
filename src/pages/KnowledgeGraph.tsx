@@ -237,16 +237,19 @@ export default function KnowledgeGraph() {
               </div>
 
               <div className="space-y-4 mt-2">
-                {(["Document", "Organization", "Person", "Technology", "Concept", "Metric"] as const).map((group) => {
-                  const items = related.filter((r) => r.node.type === group);
-                  if (items.length === 0) return null;
+                {([
+                  { key: "Documents", items: related.filter((r) => r.node.type === "Document") },
+                  { key: "Entities", items: related.filter((r) => r.node.type !== "Document") },
+                ] as const).map((section) => {
+                  if (section.items.length === 0) return null;
                   return (
-                    <div key={group}>
-                      <h4 className="text-xs font-semibold uppercase text-muted-foreground mb-2">
-                        Related {group}s
+                    <div key={section.key}>
+                      <h4 className="text-xs font-semibold uppercase text-muted-foreground mb-2 flex items-center gap-2">
+                        {section.key}
+                        <Badge variant="outline" className="text-[10px]">{section.items.length}</Badge>
                       </h4>
                       <ul className="space-y-1.5">
-                        {items.map((r, i) => (
+                        {section.items.map((r, i) => (
                           <li
                             key={i}
                             className="flex items-center justify-between rounded-md border bg-muted/30 px-3 py-2 text-sm cursor-pointer hover:bg-muted/60 transition"
