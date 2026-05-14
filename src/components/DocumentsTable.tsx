@@ -56,7 +56,7 @@ function formatSize(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-const ENTITY_POOL = ["Acme Corp", "Jane Doe", "Revenue", "Onboarding", "GraphQL", "Q3", "Policy", "API", "Customer", "Roadmap"];
+const ENTITY_POOL = ["HR", "Employee", "Backend", "API", "CRM", "Policy", "Authentication"];
 function mockEntities(seed: string): string[] {
   let h = 0;
   for (let i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) >>> 0;
