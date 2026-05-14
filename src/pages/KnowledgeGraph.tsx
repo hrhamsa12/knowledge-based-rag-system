@@ -87,6 +87,7 @@ export default function KnowledgeGraph() {
         </div>
         <div className="flex gap-2 flex-wrap">
           <Badge variant="secondary">GraphRAG</Badge>
+          <Badge variant="secondary">Hybrid Retrieval</Badge>
           <Badge variant="secondary">Relationship Mapping</Badge>
           <Badge variant="secondary">Semantic Retrieval System</Badge>
         </div>
