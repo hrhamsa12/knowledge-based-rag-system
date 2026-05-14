@@ -94,10 +94,10 @@ export default function KnowledgeGraph() {
             Visualizing semantic relationships extracted from your documents via GraphRAG.
           </p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex gap-2 flex-wrap">
           <Badge variant="secondary">GraphRAG</Badge>
-          <Badge variant="secondary">Semantic Search</Badge>
-          <Badge variant="secondary">Knowledge Graph</Badge>
+          <Badge variant="secondary">Relationship Mapping</Badge>
+          <Badge variant="secondary">Semantic Retrieval System</Badge>
         </div>
       </div>
 
