@@ -195,7 +195,7 @@ export default function DocumentsTable({ refreshKey, onCountChange }: DocumentsT
               </TableCell>
               <TableCell>
                 <div className="flex flex-wrap gap-1 max-w-[220px]">
-                  {mockEntities(doc.id).map((e) => (
+                  {mockEntities(doc.id, doc.title).map((e) => (
                     <Badge key={e} variant="outline" className="text-xs border-primary/40 text-primary">
                       {e}
                     </Badge>
