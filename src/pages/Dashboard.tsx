@@ -47,27 +47,10 @@ export default function Dashboard() {
 
   return (
     <div>
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+      <div className="mb-4">
         <h1 className="text-2xl font-bold">Dashboard</h1>
-        <div className="flex flex-wrap gap-2">
-          <Badge variant="secondary">GraphRAG</Badge>
-          <Badge variant="secondary">Hybrid Retrieval</Badge>
-          <Badge variant="secondary">Semantic Retrieval System</Badge>
-          <Badge variant="secondary">Relationship Mapping</Badge>
-          <Badge variant="outline" className="text-xs">Entity Extraction</Badge>
-          <Badge variant="outline" className="text-xs">Semantic Retrieval</Badge>
-          <Badge variant="outline" className="text-xs">AI Insights</Badge>
-        </div>
       </div>
-      <div className="mb-6">
-        <p className="text-xs uppercase tracking-wide text-muted-foreground mb-2">Tech Stack</p>
-        <div className="flex flex-wrap gap-2">
-          {["FastAPI", "LangChain", "OpenAI API", "React", "Tailwind CSS"].map((t) => (
-            <Badge key={t} variant="outline">{t}</Badge>
-          ))}
-        </div>
-      </div>
-      <div className="grid gap-4 md:grid-cols-3 mb-8">
+      <div className="grid gap-4 md:grid-cols-3 mb-6">
         {cards.map((c) => (
           <Card key={c.title}>
             <CardHeader className="flex flex-row items-center justify-between pb-2">

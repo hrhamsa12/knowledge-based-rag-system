@@ -174,7 +174,6 @@ export default function DocumentsTable({ refreshKey, onCountChange }: DocumentsT
             <TableHead>Type</TableHead>
             <TableHead>Size</TableHead>
             <TableHead>Category</TableHead>
-            <TableHead>Extracted Entities</TableHead>
             <TableHead>Upload Date</TableHead>
             <TableHead>Status</TableHead>
             {(role === "admin") && <TableHead className="text-right">Actions</TableHead>}
@@ -192,15 +191,6 @@ export default function DocumentsTable({ refreshKey, onCountChange }: DocumentsT
               <TableCell className="text-muted-foreground">{formatSize(doc.file_size)}</TableCell>
               <TableCell>
                 <Badge variant="secondary" className="capitalize">{doc.category}</Badge>
-              </TableCell>
-              <TableCell>
-                <div className="flex flex-wrap gap-1 max-w-[220px]">
-                  {mockEntities(doc.id, doc.title).map((e) => (
-                    <Badge key={e} variant="outline" className="text-xs border-primary/40 text-primary">
-                      {e}
-                    </Badge>
-                  ))}
-                </div>
               </TableCell>
               <TableCell className="text-muted-foreground text-sm">
                 {formatDate(doc.created_at)}
