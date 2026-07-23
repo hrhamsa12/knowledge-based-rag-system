@@ -1,0 +1,42 @@
+graph TB
+    subgraph Client["Frontend - React SPA"]
+        UI[Minimal UI]
+        Auth[Auth Screens]
+        Chat[Chat Window]
+        Upload[Upload Widget]
+    end
+
+    subgraph Gateway["Edge Functions - Deno"]
+        PD[process-document<br/>Ingestion Pipeline]
+        CH[chat<br/>RAG Inference]
+    end
+
+    subgraph AI["AI Layer"]
+        LG[Lovable AI Gateway]
+        GM[Google Gemini<br/>LLM + Embeddings]
+    end
+
+    subgraph DB["PostgreSQL + pgvector"]
+        DOC[documents]
+        DC[document_chunks<br/>vector 768]
+        UR[user_roles + RLS]
+        CV[chat_conversations]
+    end
+
+    subgraph Storage["Private Storage"]
+        BK[documents bucket]
+    end
+
+    UI --> Auth
+    UI --> Chat
+    UI --> Upload
+    Upload -->|JWT| PD
+    Chat -->|JWT SSE| CH
+    PD --> BK
+    PD --> LG
+    PD --> DC
+    CH --> UR
+    CH --> DC
+    CH --> LG
+    LG --> GM
+    CH -->|stream| Chat

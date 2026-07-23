@@ -1,0 +1,35 @@
+sequenceDiagram
+    autonumber
+    participant U as User
+    participant FE as Frontend
+    participant PD as process-document
+    participant CH as chat
+    participant PG as Postgres + pgvector
+    participant AI as Gemini via Gateway
+
+    Note over U,AI: Ingestion Phase
+    U->>FE: Upload document
+    FE->>PD: POST documentId, filePath, mimeType (JWT)
+    PD->>PG: Verify ownership + role
+    PD->>PD: Extract text (PDF/DOCX/TXT/CSV)
+    PD->>PD: Chunk 500 chars, 50 overlap
+    loop per chunk
+        PD->>AI: Generate 768-dim embedding
+        AI-->>PD: Vector
+        PD->>PG: Insert document_chunks
+    end
+    PD->>PG: mark processed = true
+    PD-->>FE: success, chunks: N
+
+    Note over U,AI: Inference Phase
+    U->>FE: Ask question
+    FE->>CH: POST messages (JWT)
+    CH->>PG: Lookup role
+    CH->>CH: Sanitize query, build tsquery
+    CH->>PG: Hybrid retrieval (FTS + vector) filtered by role
+    PG-->>CH: Top-K chunks + sources
+    CH->>AI: System prompt + context + messages (stream)
+    CH-->>FE: SSE sources event
+    AI-->>CH: Token stream
+    CH-->>FE: SSE token deltas
+    FE-->>U: Rendered answer + citations
